@@ -1,6 +1,18 @@
 # Migration guide
 
-## [V3](https://github.com/getCompass/userbot/blob/master/README_ru.md)
+## [Изменения 15.05.26](https://github.com/getCompass/userbot/blob/master/README_ru.md)
+
+Добавлены изменения для Userbot API:<br>
+• Изменён формат header-заголовка для авторизации запросов к Userbot API. Вместо заголовка **"Authorization: bearer={токен бота}"** теперь необходимо передавать заголовок в формате **"Authorization: Bearer {токен бота}"**.<br>
+• Запрос, отправляемый на webhook, теперь содержит header-заголовок в формате **"Authorization: Bearer {токен бота}"**.<br>
+
+Инструкция для миграции Userbot API:<br>
+Для валидации запроса замените передачу header-заголовка на формат **"Authorization: Bearer {токен бота}"**.
+
+Инструкция для миграции webhook:<br>
+В проекте, где обрабатывается запрос, пришедший на ваш webhook, замените проверку header-заголовка на формат **"Authorization: Bearer {токен бота}"**.
+
+## [V3](https://github.com/getCompass/userbot/releases/tag/v3)
 
 Руководство по миграции с версии V2 до версии V3 Userbot API.<br>
 Добавлены следующие изменения для Userbot API:

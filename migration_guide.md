@@ -1,6 +1,18 @@
 # Migration guide
 
-## [V3](https://github.com/getCompass/userbot)
+## [Changes 05/15/26](https://github.com/getCompass/userbot/blob/master/README.md)
+
+Changes have been added for the Userbot API:<br>
+• The format of the authorization header for Userbot API requests has been changed. Instead of the header **"Authorization: bearer={bot token}"**, you must now send the header in the format **"Authorization: Bearer {bot token}"**.<br>
+• Requests sent to the webhook now include the authorization header in the format **"Authorization: Bearer {bot token}"**.
+
+Instructions for migrating the Userbot API<br>
+To validate requests, replace the authorization header with the format **"Authorization: Bearer {bot token}"**.
+
+Instructions for migrating the webhook<br>
+In the project that processes requests sent to your webhook, replace the authorization header check with the format **"Authorization: Bearer {bot token}"**.
+
+## [V3](https://github.com/getCompass/userbot/releases/tag/v3)
 
 A guide to migrating from version V2 to version V3 of the Userbot API.<br>
 The following changes have been added for the Userbot API:

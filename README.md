@@ -92,7 +92,7 @@ The body of each request to Compass must contain the following:
 - **json string** of required parameters for the request (empty if no data is required)
 
 Request authorization is done via **headers** using your bot's token:<br>
-- header "**Authorization: bearer={bot token}**" - the header contains a token that belongs to your bot (the bot must be enabled for this)
+- header "**Authorization: Bearer {bot token}**" - the header contains a token that belongs to your bot (the bot must be enabled for this)
 
 All methods are case sensitive and must be UTF-8 encoded.
 
@@ -114,9 +114,9 @@ Example parameters for a request:
 
 Curl-request structure:<br>
 <pre style="white-space:pre-wrap;">
-curl-X POST -d "<b>{json-format parameters}</b>"
--H "Content-Type: application/json"
--H "Authorization: bearer=<b>{bot token}</b>"
+curl-X POST -d "<b>{json-format parameters}</b>" \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer <b>{bot token}</b>" \
 https://userbot.getcompass.com/api/v3/user/send
 </pre>
 
@@ -253,7 +253,7 @@ When a member sends a command to a bot with "Respond to commands" mode enabled, 
 ⚠️ Please note: only messages that start with “/” are sent to your service. **Other messages from the chat are not sent to the webhook.**
 
 The request will be signed with a header using the token of the bot to which the sent command belongs:<br>
->header "**Authorization: bearer={bot token}**".<br>
+>header "**Authorization: Bearer {bot token}**".<br>
 
 After receiving the data on your webhook, you can:
 - check by the token in the transmitted header that the request came for your bot
